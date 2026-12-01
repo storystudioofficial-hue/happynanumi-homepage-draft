@@ -47,6 +47,15 @@ const url = abs(path);
 <meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href={url}>
 <meta name="naver-site-verification" content="ae1c1d6ea5302ca29ecfbcc762fa50abbd67d6fb">
+<meta name="google-site-verification" content="UHBy7YnmRfuveCx_TH52kQTftW5eKBwLy2HpkphFAqo">
+<!-- Google 애널리틱스(GA4, 행복나누미복지센터 계정). 개인정보 처리방침 9항에 고지. -->
+<script is:inline async src="https://www.googletagmanager.com/gtag/js?id=G-7BQ47DNRGE"></script>
+<script is:inline>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-7BQ47DNRGE');
+</script>
 <link rel="icon" type="image/png" sizes="48x48" href="/favicon.png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 {jsonLd.map((d) => <script type="application/ld+json" is:inline set:html={JSON.stringify(d)} />)}
