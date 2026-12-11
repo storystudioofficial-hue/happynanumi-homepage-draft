@@ -94,12 +94,32 @@ gtag('config', 'G-7BQ47DNRGE');
       es.forEach(function(e){
         if(!e.isIntersecting)return;
         links.forEach(function(a){
-          if(a.getAttribute('href')==='#'+e.target.id){a.setAttribute('aria-current','true')}else{a.removeAttribute('aria-current')}
+          var h=a.getAttribute('href');
+          if(h==='#'+e.target.id||h==='/#'+e.target.id){a.setAttribute('aria-current','true')}else{a.removeAttribute('aria-current')}
         });
       });
-    },{rootMargin:'-30% 0px -60% 0px'});
-    document.querySelectorAll('main section').forEach(function(t){io.observe(t)});
+    },{rootMargin:'-28% 0px -62% 0px'});
+    document.querySelectorAll('main section[id]').forEach(function(t){io.observe(t)});
+
+    var heroCta=document.querySelector('.hero .cta-row'),mbar=document.querySelector('.mbar');
+    if(heroCta&&mbar){
+      mbar.classList.add('mbar-ready');
+      var mio=new IntersectionObserver(function(es){
+        var show=!es[0].isIntersecting&&es[0].boundingClientRect.top<0;
+        mbar.classList.toggle('is-visible',show);
+      },{threshold:0});
+      mio.observe(heroCta);
+    }
   }
+  document.querySelectorAll('.checklist .chk-btn').forEach(function(btn){
+    btn.addEventListener('click',function(){
+      var next=btn.getAttribute('aria-pressed')!=='true';
+      btn.setAttribute('aria-pressed',String(next));
+      var done=document.querySelectorAll('.checklist .chk-btn[aria-pressed="true"]').length;
+      var status=document.querySelector('.checklist .chk-count');
+      if(status)status.textContent=done?done+'개 확인했습니다':'확인한 항목을 눌러 표시해 보세요';
+    });
+  });
 })();
 </script>
 <script is:inline>

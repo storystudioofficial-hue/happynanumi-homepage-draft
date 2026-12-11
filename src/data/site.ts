@@ -1,4 +1,6 @@
 // 사이트 전체에서 같이 쓰는 기관 정보. 바꿀 때는 이 파일 한 곳만 고친다.
+const SMS_BODY = encodeURIComponent('방문요양 상담 문의드립니다.\n성함: \n연락 가능한 시간: ');
+
 export const SITE = {
   url: 'https://happy-nanumi.com',
   name: '행복나누미복지센터',
@@ -6,7 +8,7 @@ export const SITE = {
   tel: '062-419-1754',
   telHref: 'tel:0624191754',
   sms: '010-9884-2040',
-  smsHref: 'sms:01098842040',
+  smsHref: `sms:01098842040?&body=${SMS_BODY}`,
   address: '전남광주통합특별시 광산구 왕버들로251번길 10, 4층',
   addressOld: '신창동 1125-3',
   naverMap: 'https://map.naver.com/p/entry/place/2042496230',

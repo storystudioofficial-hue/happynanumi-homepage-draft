@@ -10,12 +10,14 @@ const showBlog = (await getPosts()).length > 0;
 ---
 <header>
   <div class="wrap">
-    <a class="brand" href={home ? '#' : '/'}><img src="/hn-mark.webp" width="110" height="110" alt="">{SITE.name}</a>
+    <a class="brand" href="/"><img src="/hn-mark.webp" width="110" height="110" alt="">{SITE.name}</a>
     <nav aria-label="안내서 차례">
       <a href={at('plan')}>방문 계획</a>
+      <a href={at('scope')}>이용 범위</a>
+      <a href={at('cost')}>비용</a>
       <a href={at('first')}>첫 상담</a>
       <a href={at('faq')}>자주 묻는 질문</a>
-      <a href={at('visit')}>연락처·위치</a>
+      <a href={at('visit')}>위치</a>
       {showBlog && <a href="/blog/" aria-current={current === 'blog' ? 'page' : undefined}>블로그</a>}
     </nav>
     <div class="head-tools">
@@ -24,7 +26,7 @@ const showBlog = (await getPosts()).length > 0;
         <button type="button" data-size="base" aria-pressed="true">보통</button>
         <button type="button" data-size="large" aria-pressed="false">크게</button>
       </div>
-      <a class="btn btn-primary btn-sm head-tel" href={SITE.telHref}><svg class="ico"><use href="#i-phone"/></svg>{SITE.tel}</a>
+      <a class="btn btn-primary btn-sm head-tel" href={SITE.telHref}><svg class="ico" aria-hidden="true"><use href="#i-phone"/></svg>{SITE.tel}</a>
     </div>
   </div>
 </header>
