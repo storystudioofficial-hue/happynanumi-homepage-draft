@@ -1,13 +1,20 @@
 ---
-// 글 끝 '작성 기관' 소개. 홈에서 이미 확정된 사실(개원·센터장 바우처 10년)만 쓴다. 10년은 센터장 개인 이력이라 주체를 붙인다.
+// 글 끝 상담 카드(12-15 IRON 지시: 토스·애플 원칙으로 단순하게).
+// 버튼은 전화 하나만 두고, 문자·센터 소개는 조용한 글자로 둔다.
+// 센터 사실은 홈에서 확정된 것만 쓴다(개원·센터장 바우처 10년). 10년은 센터장 개인 이력이라 주체를 붙인다.
 import { SITE } from '../../data/site';
 ---
-<aside class="center-box" aria-label="글을 쓴 곳">
-  <img src="/hn-mark.webp" alt="" width="56" height="56">
-  <div>
-    <p class="center-name">{SITE.name}</p>
-    <p class="center-kind">광주 광산구 · {SITE.kind}</p>
-    <p class="center-chips"><span>2026년 6월 개원</span><span>센터장 노인복지 바우처 사업 10년</span></p>
-    <p class="center-links"><a href="/#letter">센터장 인사 읽기</a><a href="/#first">첫 상담 안내</a></p>
+<aside class="end-card" aria-label="상담 안내">
+  <p class="end-big">지금 상황에서 무엇부터 할지 함께 짚어 드립니다.</p>
+  <a class="btn btn-primary end-call" href={SITE.telHref}><svg class="ico"><use href="#i-phone"/></svg>전화 상담 {SITE.tel}</a>
+  <p class="end-sms"><a href={SITE.smsHref}>문자 남기기</a><span>문자에는 성함과 연락 가능한 시간만 남겨 주세요. 어르신 상황은 통화로 여쭙겠습니다.</span></p>
+  <div class="end-org">
+    <img src="/hn-mark.webp" alt="" width="40" height="40">
+    <div>
+      <p class="end-name">{SITE.name}</p>
+      <p class="end-kind">광주 광산구 · {SITE.kind}</p>
+      <p class="end-kind">2026년 6월 개원 · 센터장 노인복지 바우처 사업 10년</p>
+      <p class="end-links"><a href="/#letter">센터장 인사 읽기</a><a href="/#first">첫 상담 안내</a></p>
+    </div>
   </div>
 </aside>

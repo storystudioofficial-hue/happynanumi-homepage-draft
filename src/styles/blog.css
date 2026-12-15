@@ -54,22 +54,6 @@ nav.crumbs,nav.more{display:block;gap:0}
 .prose th,.prose td{text-align:left;vertical-align:top;padding:12px 14px 12px 0;border-bottom:1px solid var(--line)}
 .prose th{font-family:var(--serif);color:var(--heading)}
 
-/* 근거 출처 */
-.sources{margin:40px 0 0;padding:20px 24px;background:var(--card);border:1px solid var(--line)}
-.sources h2{font-family:var(--sans);font-size:1rem;font-weight:700;color:var(--muted);margin:0 0 10px;letter-spacing:0}
-.sources ul{margin:0;padding-left:1.2em;font-size:.9375rem}
-.sources a{color:var(--green);word-break:break-all}
-
-/* 상담 안내 */
-.post-cta{margin:48px 0 0;padding:36px 32px;background:var(--green);color:var(--last-ink);text-align:center}
-.post-cta .big{font-family:var(--serif);font-size:1.375rem;line-height:1.55;margin:0 0 20px;font-weight:700}
-.post-cta .cta-row{justify-content:center}
-.post-cta .btn-primary{background:var(--last-ink);color:var(--green);border-color:var(--last-ink)}
-.post-cta .btn-primary:hover{background:#fff}
-.post-cta .btn-ghost{color:var(--last-ink);border-color:var(--last-line)}
-.post-cta .btn-ghost:hover{background:var(--green-2)}
-.post-cta .small{color:var(--last-soft);font-size:.9375rem;margin:14px 0 0}
-
 /* 다른 글 */
 .more{margin:56px 0 96px}
 .more h2{font-size:1.25rem;margin:0 0 4px}
@@ -83,8 +67,6 @@ nav.crumbs,nav.more{display:block;gap:0}
   .post-desc{font-size:1.0625rem}
   .prose{font-size:1.0625rem}
   .prose h2{font-size:1.375rem}
-  .post-cta{padding:28px 20px;margin-left:-20px;margin-right:-20px}
-  .post-cta .big{font-size:1.1875rem}
   .more{margin-bottom:60px}
 }
 
@@ -92,7 +74,7 @@ nav.crumbs,nav.more{display:block;gap:0}
 nav a[aria-current="page"]{color:var(--ink);font-weight:700;border-bottom-color:var(--green)}
 
 /* ── 블로그 기능 보강 (분류·목차·센터 소개) ── */
-nav.cat-nav,nav.toc{display:block;gap:0}
+nav.cat-nav{display:block;gap:0}
 .cat-tag{display:inline-block;margin:0 0 6px;padding:2px 10px;border-radius:999px;background:var(--green-soft);color:var(--green);font-family:var(--sans);font-size:.8125rem;font-weight:700;line-height:1.6;text-decoration:none}
 a.cat-tag:hover{background:var(--band)}
 .post-head .kicker{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px}
@@ -106,42 +88,70 @@ a.cat-tag:hover{background:var(--band)}
 .cat-nav a[aria-current="page"]{background:var(--green);border-color:var(--green);color:#fff;font-weight:700}
 .cat-nav a[aria-current="page"] span{color:var(--last-soft)}
 
-.toc{margin:28px 0 0;padding:20px 24px;background:var(--band);border-left:4px solid var(--green)}
-.toc-title{margin:0 0 8px;font-family:var(--serif);font-weight:700;color:var(--heading);font-size:1.0625rem}
-.toc ol{margin:0;padding-left:1.3em;font-size:1rem;line-height:1.7}
-.toc li{margin:3px 0}
-.toc li::marker{color:var(--green);font-weight:700}
-.toc li.sub{list-style:none;margin-left:.2em;font-size:.9375rem}
-.toc li.sub::before{content:"– ";color:var(--muted)}
-.toc a{text-decoration:none}
-.toc a:hover{color:var(--green);text-decoration:underline;text-underline-offset:3px}
-.prose h2,.prose h3{scroll-margin-top:96px}
-
-.center-box{display:flex;gap:18px;align-items:flex-start;margin:40px 0 0;padding:22px 24px;border-top:2px solid var(--rule);border-bottom:1px solid var(--line)}
-.center-box img{flex:none;width:56px;height:56px;object-fit:contain}
-.center-box p{margin:0}
-.center-name{font-family:var(--serif);font-weight:700;font-size:1.125rem;color:var(--heading)}
-.center-kind{font-size:.9375rem;color:var(--muted)}
-.center-chips{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:8px !important;font-size:.9375rem;font-weight:600}
-.center-links{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:8px !important;font-size:.9375rem}
-.center-links a{color:var(--green);font-weight:700;text-decoration:underline;text-underline-offset:3px}
-
-@media (max-width:860px){
-  .toc{padding:16px 18px}
-  .center-box{padding:18px 0}
-}
-
 /* global.css의 header 규칙(상단 고정·밑줄)은 사이트 머리말용이라 글 제목 영역에서는 푼다. */
 header.blog-head,header.post-head{position:static;z-index:auto;background:none}
 header.blog-head{border-bottom:0}
 /* nav 규칙의 gap:0을 분류 버튼에서는 다시 띄운다. */
 nav.cat-nav{gap:8px}
-/* 목차 번호는 큰 소제목만 센다. */
-.toc ol{list-style:none;padding-left:0;counter-reset:toc}
-.toc li:not(.sub){counter-increment:toc;padding-left:1.6em;position:relative}
-.toc li:not(.sub)::before{content:counter(toc) ".";position:absolute;left:0;color:var(--green);font-weight:700}
-.toc li.sub{padding-left:1.6em}
-.toc li.sub::before{content:"– "}
-
 /* 404 페이지(blog-page 클래스 사용): 버튼이 바닥글에 붙지 않게 */
 .blog-page .hero{padding-bottom:96px}
+
+/* ── 12-15 단순화(토스·애플 원칙): 상자 대신 여백과 글자 크기로 구분, 한 화면에 할 일 하나 ── */
+
+/* 분류 칩: global.css의 .kicker 알약 배경이 제목 줄 전체로 늘어나지 않게 */
+.post-head .kicker{background:none;padding:0;border-radius:0}
+
+/* 본문 위 목차(1240px 미만): 배경 상자 없이 가는 선 두 줄 사이에 번호 목록 */
+nav.toc{display:block;margin:0;padding:24px 0 20px;border-bottom:1px solid var(--line)}
+.toc-title{margin:0 0 10px;font-family:var(--sans);font-size:.875rem;font-weight:700;color:var(--muted)}
+.toc ol{list-style:none;margin:0;padding:0;counter-reset:toc}
+.toc li{counter-increment:toc;position:relative;padding-left:1.7em;margin:0 0 8px;font-size:1rem;line-height:1.55}
+.toc li:last-child{margin-bottom:0}
+.toc li::before{content:counter(toc);position:absolute;left:0;top:0;color:var(--muted-2);font-variant-numeric:tabular-nums}
+.toc a,.side-toc a{display:block;min-height:0;padding:0;border:0;white-space:normal;text-decoration:none;color:var(--ink)}
+.toc a:hover{color:var(--green);text-decoration:underline;text-underline-offset:3px}
+.prose h2,.prose h3{scroll-margin-top:96px}
+
+/* 오른쪽 따라오는 목차(PC 1240px 이상, 상승 블로그와 같은 배치) */
+.side-toc{display:none}
+@media (min-width:1240px){
+  .post-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,780px) minmax(0,1fr);column-gap:40px;align-items:start}
+  .post-layout > .blog-wrap{grid-column:2;width:100%}
+  nav.toc{display:none}
+  .side-toc{display:block;grid-column:3;position:sticky;top:110px;max-width:240px;max-height:calc(100vh - 140px);overflow-y:auto;margin-top:200px;padding-left:20px;border-left:1.5px solid var(--line)}
+  .side-toc-title{margin:0 0 12px;font-size:.8125rem;font-weight:700;letter-spacing:.04em;color:var(--muted)}
+  .side-toc ol{list-style:none;margin:0;padding:0}
+  .side-toc li{margin:0 0 12px}
+  .side-toc a{font-size:.875rem;line-height:1.55;color:var(--muted)}
+  .side-toc a:hover{color:var(--ink)}
+  .side-toc a.on{color:var(--green);font-weight:700}
+}
+
+/* 근거 출처: 상자 없이 작은 회색 목록 */
+.sources{margin:48px 0 0;padding:20px 0 0;border-top:1px solid var(--line)}
+.sources h2{font-family:var(--sans);font-size:.875rem;font-weight:700;color:var(--muted);margin:0 0 8px;letter-spacing:0}
+.sources ul{margin:0;padding:0;list-style:none;font-size:.875rem;line-height:1.7}
+.sources a{color:var(--muted);text-decoration:underline;text-underline-offset:3px;word-break:keep-all;overflow-wrap:anywhere}
+.sources a:hover{color:var(--green)}
+
+/* 글 끝 상담 카드: 문장 하나, 버튼 하나, 나머지는 조용한 글자 */
+.end-card{margin:56px 0 0;padding:40px;background:var(--card);border:1px solid var(--line);border-radius:20px}
+.end-card p{margin:0}
+.end-big{font-family:var(--serif);font-weight:700;font-size:1.5rem;line-height:1.5;color:var(--heading);margin:0 0 24px !important;word-break:keep-all}
+.end-call{box-shadow:none}
+.end-sms span{display:block}
+.end-sms{margin-top:16px !important;font-size:.9375rem;line-height:1.6;color:var(--muted)}
+.end-sms a{display:inline-block;margin-bottom:2px;color:var(--green);font-weight:700;text-decoration:underline;text-underline-offset:3px}
+.end-org{display:flex;gap:14px;align-items:flex-start;margin-top:32px;padding-top:24px;border-top:1px solid var(--line)}
+.end-org img{flex:none;width:40px;height:40px;object-fit:contain}
+.end-name{font-weight:700;font-size:1rem;color:var(--heading)}
+.end-kind{font-size:.875rem;line-height:1.6;color:var(--muted);margin-top:2px !important;word-break:keep-all}
+.end-links{display:flex;flex-wrap:wrap;gap:4px 16px;margin-top:8px !important;font-size:.875rem}
+.end-links a{color:var(--muted);text-decoration:underline;text-underline-offset:3px}
+.end-links a:hover{color:var(--green)}
+
+@media (max-width:860px){
+  .end-card{padding:28px 22px;border-radius:16px}
+  .end-big{font-size:1.25rem}
+  .end-call{display:flex;width:100%}
+}

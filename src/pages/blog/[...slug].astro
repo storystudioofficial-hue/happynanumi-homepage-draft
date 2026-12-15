@@ -93,6 +93,7 @@ if (!props.redirectTo) {
       <meta property="article:modified_time" content={isoDate(view.modified)}>
       {view.category && <meta property="article:section" content={view.category.label}>}
     </Fragment>
+    <div class="post-layout">
     <article class="blog-wrap">
       <nav class="crumbs" aria-label="현재 위치">
         <a href="/">홈</a><span>›</span><a href="/blog/">블로그</a>
@@ -127,15 +128,6 @@ if (!props.redirectTo) {
 
       <CenterBox />
 
-      <aside class="post-cta" aria-label="상담 안내">
-        <p class="big">지금 상황에서 무엇부터 할지 함께 짚어 드립니다.</p>
-        <div class="cta-row">
-          <a class="btn btn-primary" href={SITE.telHref}><svg class="ico"><use href="#i-phone"/></svg>전화 상담 {SITE.tel}</a>
-          <a class="btn btn-ghost" href={SITE.smsHref}><svg class="ico"><use href="#i-msg"/></svg>문자 남기기</a>
-        </div>
-        <p class="small">문자에는 성함과 연락 가능한 시간만 남겨 주세요. 어르신 상황은 통화로 여쭙겠습니다.</p>
-      </aside>
-
       {view.related.length > 0 ? (
         <nav class="more" aria-labelledby="more-title">
           <h2 id="more-title">함께 읽으면 좋은 글</h2>
@@ -143,5 +135,26 @@ if (!props.redirectTo) {
         </nav>
       ) : <div style="height:96px"></div>}
     </article>
+    {view.post.data.toc && <Toc headings={view.headings} variant="side" />}
+    </div>
+    <script>
+      // 오른쪽 목차: 지금 읽는 소제목을 진하게 표시한다(상승·스토리 스튜디오 블로그와 같은 방식).
+      const links = [...document.querySelectorAll<HTMLAnchorElement>('.side-toc a')];
+      if (links.length) {
+        const heads = links.map((a) => document.getElementById(decodeURIComponent(a.hash.slice(1)))).filter(Boolean) as HTMLElement[];
+        let t = 0;
+        const mark = () => {
+          t = 0;
+          let cur = 0;
+          heads.forEach((h, i) => { if (h.getBoundingClientRect().top < 160) cur = i; });
+          links.forEach((a, i) => {
+            a.classList.toggle('on', i === cur);
+            if (i === cur) a.setAttribute('aria-current', 'location'); else a.removeAttribute('aria-current');
+          });
+        };
+        addEventListener('scroll', () => { if (!t) t = requestAnimationFrame(mark); }, { passive: true });
+        mark();
+      }
+    </script>
   </Base>
 )}
