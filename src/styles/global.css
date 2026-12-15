@@ -46,7 +46,7 @@ nav a{display:inline-flex;align-items:center;min-height:44px;text-decoration:non
 nav a:hover{color:var(--green)}
 nav a[aria-current="true"],nav a[aria-current="page"]{color:var(--heading);font-weight:700;border-bottom-color:var(--green)}
 .head-tools{display:flex;align-items:center;gap:12px;flex:none;margin-left:8px}
-.size-toggle{font-family:inherit;font-size:.875rem;font-weight:600;color:var(--muted);background:transparent;border:1px solid var(--line-strong);border-radius:999px;padding:0 14px;min-height:40px;white-space:nowrap;cursor:pointer;transition:background .15s,border-color .15s,color .15s}
+.size-toggle{font-family:inherit;font-size:.875rem;font-weight:600;color:var(--muted);background:transparent;border:1px solid var(--line-strong);border-radius:999px;padding:0 14px;min-height:44px;white-space:nowrap;cursor:pointer;transition:background .15s,border-color .15s,color .15s}
 .size-toggle:hover{border-color:var(--green);color:var(--heading)}
 .size-toggle[aria-pressed="true"]{background:var(--green-soft);color:var(--heading);border-color:var(--green);font-weight:700}
 .m-blog{display:none}
@@ -61,7 +61,7 @@ nav a[aria-current="true"],nav a[aria-current="page"]{color:var(--heading);font-
 .btn-sm{padding:0 16px;min-height:44px;font-size:.9375rem}
 .cta-row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
 .cta-note{margin:12px 0 0;font-size:.875rem;color:var(--muted-2);line-height:1.55}
-.textlink{color:var(--green);font-weight:700;text-decoration:underline;text-underline-offset:3px}
+.textlink{display:inline-flex;align-items:center;min-height:44px;margin:-12px 0;color:var(--green);font-weight:700;text-decoration:underline;text-underline-offset:3px}
 
 /* ── 공통 타이포 · 섹션 ── */
 section{padding:96px 0}
@@ -109,7 +109,7 @@ h3{font-size:1.15625rem;line-height:1.45;margin:0 0 8px;color:var(--ink)}
 .glance dt{font-size:.875rem;font-weight:700;color:var(--muted-2);padding-top:3px}
 .glance dd{margin:0;font-size:1rem;font-weight:600;color:var(--ink);line-height:1.58}
 .glance dd small{display:block;font-weight:400;color:var(--muted);font-size:.90625rem;margin-top:2px}
-.glance a{color:var(--green);font-weight:700;text-decoration:underline;text-underline-offset:3px;white-space:nowrap}
+.glance a{display:inline-flex;align-items:center;min-height:44px;margin:-12px 0;color:var(--green);font-weight:700;text-decoration:underline;text-underline-offset:3px;white-space:nowrap}
 
 /* ── 1장 고르실 때 (비교 표 카드) ── */
 .qa{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow-sm);overflow:hidden}
@@ -219,8 +219,8 @@ details p{margin:0 0 22px;color:var(--muted);font-size:1rem;line-height:1.78}
 .info a{display:inline-flex;align-items:center;min-height:44px;font-weight:700;color:var(--heading);font-variant-numeric:tabular-nums;text-decoration:underline;text-underline-offset:3px}
 .info a:hover{color:var(--green)}
 .map-col{display:grid;gap:12px}
-.map-frame{position:relative;width:100%;aspect-ratio:4/3;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;background:var(--band);box-shadow:var(--shadow-sm)}
-.map-frame::before{content:"광주 광산구 왕버들로251번길 10, 4층 (신창동 1125-3) 지도 불러오는 중…";position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:24px;text-align:center;font-size:.90625rem;color:var(--muted-2)}
+.map-frame{position:relative;width:100%;aspect-ratio:4/3;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;background:var(--card);box-shadow:var(--shadow-sm)}
+.map-frame::before{content:"지도가 바로 열리지 않으면 아래 네이버·Google 지도 버튼을 이용해 주세요.";position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:24px;text-align:center;font-size:.90625rem;color:var(--muted-2)}
 .map-frame iframe{position:relative;z-index:1;display:block;width:100%;height:100%;border:0}
 .map-links{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .map-links .btn{justify-content:center;padding:12px 14px;min-height:48px;font-size:.96875rem}

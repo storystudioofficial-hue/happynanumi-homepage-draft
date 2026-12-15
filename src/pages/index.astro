@@ -42,7 +42,7 @@ const reads = [
           <a class="btn btn-primary tnum" href={SITE.telHref}><svg class="ico" aria-hidden="true"><use href="#i-phone"/></svg>전화 상담 {SITE.tel}</a>
           <a class="btn btn-ghost" href={SITE.smsHref}><svg class="ico" aria-hidden="true"><use href="#i-msg"/></svg>문자 남기기</a>
         </div>
-        <p class="cta-note">문자 버튼을 누르시면 기본 문의 양식이 자동으로 채워집니다.</p>
+        <p class="cta-note">문자 남기기를 누르시면 기본 양식이 열려, 성함과 편한 시간·걱정되는 점을 간편히 보내실 수 있습니다.</p>
       </div>
       <div class="photo-col">
         <figure class="photo">
@@ -58,8 +58,8 @@ const reads = [
   <div class="wrap">
     <div class="glance-card">
       <div class="glance-head">
-        <h2>처음 알아보실 때 핵심 정리</h2>
-        <p>방문요양 상담 전에 가장 먼저 확인하시는 다섯 가지입니다.</p>
+        <h2>방문요양 핵심 안내</h2>
+        <p>상담 전 자주 확인하시는 다섯 가지를 모았습니다.</p>
       </div>
       <dl class="glance">
         <div>
@@ -68,7 +68,7 @@ const reads = [
         </div>
         <div>
           <dt>이용 대상</dt>
-          <dd>장기요양 1~5등급 · 인지지원등급<small>등급이 아직 없으셔도 신청 순서부터 상담합니다.</small></dd>
+          <dd>장기요양 1~5등급 · 인지지원등급<small>등급 전에도 신청 순서부터 상담합니다 · <a href="#scope">이용 범위 보기 ↓</a></small></dd>
         </div>
         <div>
           <dt>본인부담</dt>
@@ -81,8 +81,8 @@ const reads = [
         <div class="full">
           <dt>첫 상담</dt>
           <dd>
-            <span class="tnum">전화 {SITE.tel} · 문자 {SITE.sms}</span>
-            <small>방문요양으로 할 수 있는 일과 없는 일을 먼저 확인하실 수 있습니다. <a href="#scope">이용 범위 보기 ↓</a></small>
+            <span class="tnum"><span class="kr">전화 {SITE.tel}</span> · <span class="kr">문자 {SITE.sms}</span></span>
+            <small>상담을 받았다고 계약해야 하는 것은 아닙니다 · <a href="#first">상담 절차 보기 ↓</a></small>
           </dd>
         </div>
       </dl>
@@ -94,19 +94,19 @@ const reads = [
   <div class="wrap chapter">
     <div class="side">
       <span class="chap"><span class="no">01</span>고르실 때</span>
-      <h2>알아보실 때 드는 걱정,<br>이렇게 물어보세요</h2>
-      <p class="lead">방문요양 급여비용 기준은 보건복지부가 매년 정합니다. 같은 급여를 같은 시간 이용하시면 기준 비용은 같으니, 비용보다 아래 두 가지로 먼저 비교해 보세요.</p>
+      <h2>센터를 고르실 때,<br>이 두 가지는 꼭 물어보세요</h2>
+      <p class="lead">방문요양 급여비용 기준은 보건복지부가 매년 정합니다. 같은 급여를 같은 시간 이용하시면 기준 비용은 같으니, 비용보다 아래 두 가지로 비교해 보세요.</p>
     </div>
     <div class="main-col">
       <div class="qa">
         <div class="row head"><div>자주 드는 걱정</div><div>상담 때 확인하실 질문</div><div>행복나누미 답변</div></div>
         <div class="row">
-          <div><span class="lab">자주 드는 걱정</span><q>몇 시간 오시는 걸로 뭐가 달라질까…</q></div>
+          <div><span class="lab">자주 드는 걱정</span><q>하루 몇 시간 방문으로 생활이 달라질까요?</q></div>
           <div><span class="lab">상담 때 확인하실 질문</span><span class="ask-q">그 시간에 할 일을 시작 전에 정해 주나요?</span></div>
-          <div class="ans"><span class="lab">행복나누미 답변</span><p><b>네.</b> 계약할 때 무엇을 할지 <b>방문 계획</b>(급여제공계획)에 담아 설명드리고, 동의를 받은 뒤 시작합니다.</p><a class="more" href="#plan"><span>2장 방문 계획 보기 ↓</span></a></div>
+          <div class="ans"><span class="lab">행복나누미 답변</span><p><b>네.</b> 계약할 때 무엇을 할지 <b>방문 계획</b>(급여제공계획)에 담아 설명드리고, 동의를 받은 뒤 시작합니다.</p><a class="more" href="#plan"><span>방문 계획 보기 ↓</span></a></div>
         </div>
         <div class="row">
-          <div><span class="lab">자주 드는 걱정</span><q>매일 가 볼 수 없는데, 괜찮을까…</q></div>
+          <div><span class="lab">자주 드는 걱정</span><q>매일 찾아뵙지 못하는데, 어떻게 확인하나요?</q></div>
           <div><span class="lab">상담 때 확인하실 질문</span><span class="ask-q">방문 때 한 일을 어떻게 알려 주나요?</span></div>
           <div class="ans"><span class="lab">행복나누미 답변</span><p>방문 때마다 진행한 내용은 <b>방문 기록</b>(급여제공기록지)에 적고, 정해진 주기에 맞춰 보내 드립니다.</p><a class="more" href="#faq-record"><span>기록지 안내 보기 ↓</span></a></div>
         </div>
@@ -137,7 +137,7 @@ const reads = [
           <div class="body">
             <span class="tag">식생활 관리</span>
             <h3>균형 잡힌 식단 계획표</h3>
-            <p>끼니를 챙기는 데서 나아가, 균형 잡힌 식사를 이어 가실 수 있도록 식단 계획표를 드리고 실천을 돕습니다.</p>
+            <p>균형 잡힌 식사를 이어 가실 수 있도록 식단 계획표를 드리고, 어르신 식사 준비와 식생활 실천을 돕습니다.</p>
           </div>
         </div>
         <div class="item">
@@ -165,19 +165,19 @@ const reads = [
         <div class="yes">
           <h3><span class="badge" aria-hidden="true">✓</span>해 드리는 일</h3>
           <ul>
-            <li><b>신체활동 지원</b>세면, 옷 갈아입기, 식사, 화장실 이용, 자리 옮기기를 돕습니다.</li>
+            <li><b>신체활동 지원</b>세면, 옷 갈아입기, 식사, 화장실 이용, 실내 이동을 돕습니다.</li>
             <li><b>어르신을 위한 가사활동</b>어르신이 드실 식사 준비, 어르신이 지내시는 공간의 청소와 세탁을 돕습니다.</li>
             <li><b>말벗과 생활 살피기</b>이야기를 나누며 정서를 살피고, 평소와 달라진 점이 있는지 확인합니다.</li>
-            <li><b>방문 계획의 세 가지</b>방문 계획에 맞춰 어르신 상태에 따른 교구 인지활동, 식사 준비 참고용 식단 계획표, 생활공간 낙상예방을 일상 돌봄 범위 안에서 함께 챙깁니다.</li>
+            <li><b>방문 계획의 세 가지</b>일상 돌봄 범위 안에서 교구 인지활동, 식사 준비용 식단 계획표, 생활공간 낙상예방을 함께 챙깁니다.</li>
           </ul>
         </div>
         <div class="no">
           <h3><span class="badge" aria-hidden="true">✕</span>해 드릴 수 없는 일</h3>
           <ul>
-            <li><b>다른 가족만을 위한 일</b>함께 사는 가족의 식사 준비, 빨래, 방 청소</li>
-            <li><b>생업을 돕는 일</b>가게 일, 농사일처럼 어르신이나 가족의 생업을 돕는 일</li>
-            <li><b>어르신 일상생활에 꼭 필요하지 않은 일</b>김장, 대청소, 이사 준비 같은 일</li>
-            <li><b>의료행위</b>주사처럼 간호가 필요한 일은 의사 등의 지시서에 따라 간호사 등이 제공하는 방문간호 영역입니다.</li>
+            <li><b>다른 가족만을 위한 일</b>함께 사는 가족의 식사 준비, 빨래, 방 청소는 지원하지 않습니다.</li>
+            <li><b>생업을 돕는 일</b>가게 일이나 농사일처럼 어르신·가족의 생업은 돕지 않습니다.</li>
+            <li><b>일상생활에 지장이 없는 일</b>김장, 대청소, 이사 준비 등 일상생활에 지장이 없는 일은 제외됩니다.</li>
+            <li><b>의료행위</b>주사 등 의료·간호 행위는 의사 등의 지시서에 따른 방문간호 영역입니다.</li>
           </ul>
         </div>
       </div>
@@ -189,7 +189,7 @@ const reads = [
 <section id="letter" class="letter-sec">
   <div class="wrap">
     <div class="letter">
-      <p class="to">보호자께 드리는 인사</p>
+      <p class="to">센터장 인사말</p>
       <p>2026년 6월에 문을 연 행복나누미복지센터 센터장입니다.</p>
       <p>학원에서 30년 동안 학부모님들의 이야기를 들었고, 노인복지 바우처 사업을 10년 동안 운영했습니다. 오래 현장을 지키며 배운 것은 사람마다 필요한 도움이 다르다는 점입니다.</p>
       <p>그래서 상담은 어르신의 지금 상황을 듣는 데서 시작합니다. 무엇부터 할지는 그다음에 함께 정합니다.</p>
@@ -250,17 +250,17 @@ const reads = [
     </div>
     <div class="main-col">
       <ol class="steps">
-        <li><b>먼저 듣습니다</b><p>첫 통화에서는 안내보다 먼저, 어르신이 요즘 어떻게 지내시는지, 보호자께서 무엇이 가장 걱정이신지부터 듣습니다.</p></li>
-        <li><b>지금 해야 할 순서를 짚어 드립니다</b><p>등급 신청 전이라면 신청 순서와 준비 서류를, 등급을 받으셨다면 계약 순서를 함께 짚어 드립니다.</p></li>
+        <li><b>먼저 듣습니다</b><p>첫 통화에서는 센터 안내보다 어르신의 생활 모습과 보호자분의 걱정부터 듣습니다.</p></li>
+        <li><b>상황에 맞는 절차를 안내합니다</b><p>등급 신청 전이라면 신청 절차와 준비 서류를, 등급을 받으셨다면 계약 진행 순서를 정리해 드립니다.</p></li>
         <li><b>계약은 원하실 때</b><p>장기요양인정서를 받으신 뒤 원하실 때 계약하고, 방문 계획에 동의하시면 시작합니다.</p></li>
       </ol>
       <div class="cta-row">
         <a class="btn btn-primary tnum" href={SITE.telHref}><svg class="ico" aria-hidden="true"><use href="#i-phone"/></svg>전화 상담 {SITE.tel}</a>
         <a class="btn btn-ghost" href={SITE.smsHref}><svg class="ico" aria-hidden="true"><use href="#i-msg"/></svg>문자 남기기</a>
       </div>
-      <p class="cta-note">성함과 통화 편한 시간, 가장 걱정되는 점 한 줄을 문자로 남겨 주시면 그 시간에 맞춰 연락드리고, 필요한 이야기부터 바로 나눌 수 있습니다.</p>
+      <p class="cta-note">성함, 통화 편한 시간, 가장 걱정되는 점 한 줄을 문자로 남겨 주세요. 남겨 주신 시간에 맞춰 연락드려 필요한 안내부터 도와드리겠습니다.</p>
       <div class="checklist">
-        <h3>상담 전에 생각해 두시면 좋은 것</h3>
+        <h3>상담 전 미리 확인해 두실 사항</h3>
         <ul>
           <li><span class="chk-txt"><span>어르신이 요즘 하루를 어떻게 보내시는지</span><small>혼자 계시는 시간, 식사, 잠</small></span></li>
           <li><span class="chk-txt"><span>최근에 넘어지신 적이 있는지</span></span></li>
@@ -283,20 +283,20 @@ const reads = [
     <div class="main-col">
       <div class="faq-list">
         <details open><summary>장기요양등급이 없어도 상담할 수 있나요?</summary><p>네. 행복나누미복지센터는 등급이 나오기 전에도 상담합니다. 등급 신청 순서와 준비 서류부터 함께 짚어 드립니다.</p></details>
-        <details id="faq-record"><summary>매일 가 볼 수 없는데, 어르신 상황은 어떻게 알 수 있나요?</summary><p>방문 때마다 진행한 내용은 방문 기록(급여제공기록지)에 적습니다. 원칙은 주 1회 이상 제공하며, 국민건강보험공단의 재가급여전자관리시스템으로 전송하는 경우에는 월 1회 이상 받아 보실 수 있습니다.</p></details>
+        <details id="faq-record"><summary>매일 가 볼 수 없는데, 어르신 상황은 어떻게 알 수 있나요?</summary><p>방문 때마다 진행한 내용은 급여제공기록지에 기록합니다. 원칙은 주 1회 이상 제공하며, 국민건강보험공단의 재가급여전자관리시스템으로 전송하는 경우에는 월 1회 이상 받아 보실 수 있습니다.</p></details>
         <details><summary>방문요양과 주간보호는 무엇이 다른가요?</summary><p>방문요양은 요양보호사가 어르신 댁으로 방문해 신체활동과 가사활동 등을 돕는 급여입니다. 주·야간보호는 하루 중 일정 시간 어르신이 센터에 머무르며 신체활동 지원과 심신기능 유지를 위한 프로그램을 받는 급여입니다. 어느 쪽이 맞는지는 어르신 상태와 가족 일정에 따라 다릅니다.</p></details>
         <details><summary>최근에 넘어지셔서 치료 중인데, 지금 등급을 신청해도 되나요?</summary><p>골절·수술 직후처럼 회복 중이시면 판정 결과가 달라질 수 있습니다. 등급은 「6개월 이상 혼자서 일상생활을 하기 어려운지」를 보고 판정하기 때문입니다. 신청 시기는 국민건강보험공단(1577-1000)에 먼저 문의해 주세요.</p></details>
         <details><summary>방문요양 비용은 어떻게 정해지나요?</summary><p>급여비용은 보건복지부가 매년 고시하고, 본인부담률은 법령으로 정해져 있습니다. 재가급여 본인부담은 급여비용의 15%입니다. 「국민기초생활 보장법」에 따른 의료급여 수급자는 부담이 없고, 법령이 정한 감경 대상(그 밖의 의료급여 수급권자, 건강보험료·재산 기준 충족자 등)은 6% 또는 9%로 줄어듭니다. 등급별 월 한도액을 넘는 부분과 급여 범위 밖의 비용은 전액 본인부담이며, 밤 10시부터 오전 6시 사이, 일요일, 공휴일(대체공휴일 포함) 및 근로자의 날 방문은 급여비용이 가산됩니다.</p></details>
         <details><summary>재가복지센터는 몇 등급부터 이용할 수 있나요?</summary><p>장기요양 1등급부터 5등급, 그리고 인지지원등급까지 '모든 등급'의 수급자가 이용할 수 있습니다. 다만, 등급에 따라 이용할 수 있는 서비스의 종류와 지원금액(월 한도액)에 차이가 있습니다.</p></details>
-        <details><summary>다니던 센터를 옮길 수 있나요?</summary><p>이용하실 기관은 계약으로 정해지므로, 다른 기관과 새로 계약하실 수 있습니다. 해지 시기와 절차는 지금 이용 중인 기관과 맺은 계약서의 계약기간과 내용을 먼저 확인해 보세요.</p></details>
-        <details><summary>계약하러 갈 때 무엇을 챙기나요?</summary><p>장기요양인정서와 개인별장기요양이용계획서를 함께 가져오시면 됩니다.</p></details>
+        <details><summary>다니던 센터를 옮길 수 있나요?</summary><p>이용하실 기관은 계약으로 정해지므로, 다른 기관과 새로 계약하실 수 있습니다. 해지 시기와 절차는 현재 이용 중인 기관과의 계약서에서 계약기간과 해지 조건을 먼저 확인해 주세요.</p></details>
+        <details><summary>계약 시 어떤 서류가 필요한가요?</summary><p>장기요양인정서와 개인별장기요양이용계획서를 준비해 주시면 됩니다.</p></details>
         <details><summary>어느 지역까지 이용할 수 있나요?</summary><p>광주 광산구를 중심으로 방문하며, 어르신 댁 위치에 따른 요양보호사 배정과 방문 일정은 상담 때 확인해 안내해 드립니다. 노인장기요양보험은 전국 단위 제도라 일반 수급자는 어르신 주소지, 보호자 거주지, 센터 위치가 달라도 이용하실 수 있습니다(의료급여수급권자는 주소지 관할 시·군·구청을 통한 이용 신청·의뢰 절차가 필요합니다).</p></details>
       </div>
     </div>
   </div>
 </section>
 
-<section id="visit">
+<section id="visit" class="band">
   <div class="wrap">
     <div class="visit-grid">
       <div>
@@ -341,12 +341,12 @@ const reads = [
 <section class="last">
   <div class="wrap">
     <p class="big">집에서 모실지 시설이 나을지는<br>어르신 상태와 가족 사정에 따라 다릅니다.</p>
-    <p class="lead">지금 상황에서 무엇부터 할지 함께 짚어 드립니다.</p>
+    <p class="lead">현재 상황에서 무엇부터 준비하실지 차근차근 안내해 드립니다.</p>
     <div class="cta-row">
       <a class="btn btn-primary tnum" href={SITE.telHref}><svg class="ico" aria-hidden="true"><use href="#i-phone"/></svg>전화 상담 {SITE.tel}</a>
       <a class="btn btn-ghost" href={SITE.smsHref}><svg class="ico" aria-hidden="true"><use href="#i-msg"/></svg>문자 남기기</a>
     </div>
-    <p class="small">성함과 통화 편한 시간, 가장 걱정되는 점 한 줄을 문자로 남겨 주시면 그 시간에 맞춰 연락드리고, 필요한 이야기부터 바로 나눌 수 있습니다.</p>
+    <p class="small">성함, 통화 편한 시간, 가장 걱정되는 점 한 줄을 문자로 남겨 주세요. 남겨 주신 시간에 맞춰 연락드려 필요한 안내부터 도와드리겠습니다.</p>
   </div>
 </section>
 </Base>

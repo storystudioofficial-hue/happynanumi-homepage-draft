@@ -14,7 +14,7 @@
 ## 방문 계획 핵심 3가지
 방문을 시작하기 전에 방문 계획(급여제공계획)을 세워 설명드리고 동의를 받은 뒤 진행합니다.
 1. 교구 인지활동: 어르신 상태에 맞는 교구로 약 20분간 인지활동을 함께합니다.
-2. 균형 잡힌 식단 계획표: 균형 잡힌 식사를 이어 가실 수 있도록 식단 계획표를 드리고 실천을 돕습니다.
+2. 균형 잡힌 식단 계획표: 균형 잡힌 식사를 이어 가실 수 있도록 식단 계획표를 드리고, 어르신 식사 준비와 식생활 실천을 돕습니다.
 3. 생활 속 낙상예방: 어르신이 지내시는 공간에서 낙상 위험 요소를 살피고 안전한 일상생활을 돕습니다.
 
 ## 방문요양 이용 범위 (노인장기요양보험법 제23조 · 제28조의2 · 급여제공기준 고시 제17조)
@@ -34,6 +34,9 @@
 
 ## 주요 페이지 및 공식 채널
 - 공식 홈페이지: https://happy-nanumi.com/
+- 공식 블로그(안내 글): https://happy-nanumi.com/blog/
+- 대표 안내 글: https://happy-nanumi.com/blog/long-term-care-grade-application/ (장기요양등급 신청 방법, 신청부터 인정서를 받기까지)
+- RSS 피드: https://happy-nanumi.com/rss.xml
 - 개인정보 처리방침: https://happy-nanumi.com/privacy.html
 - 네이버 지도: https://map.naver.com/p/entry/place/2042496230
 - 네이버 블로그: https://blog.naver.com/happy-nanumi

@@ -116,13 +116,23 @@ gtag('config', 'G-7BQ47DNRGE');
       },{threshold:0});
       rows.forEach(function(r){mio.observe(r)});
     }
-    // 블로그 글: 글 끝 상담 카드가 보이는 동안에는 하단 바를 숨긴다(같은 전화·문자 버튼이 겹치지 않게).
-    var endCard=document.querySelector('.end-card');
+    // 블로그 글: 글 머리(.post-head)를 지나 본문에 들어간 뒤부터 하단 바를 보이고, 글 끝 상담 카드가 보이면 숨긴다.
+    var endCard=document.querySelector('.end-card'),postHead=document.querySelector('.post-head');
     if(endCard&&mbar&&!heroCta){
-      mbar.classList.add('mbar-ready','is-visible');
+      mbar.classList.add('mbar-ready');
+      var headPassed=!postHead,endVisible=false;
+      var syncBlogBar=function(){mbar.classList.toggle('is-visible',headPassed&&!endVisible)};
+      if(postHead){
+        new IntersectionObserver(function(es){
+          headPassed=!es[0].isIntersecting&&es[0].boundingClientRect.top<0;
+          syncBlogBar();
+        },{threshold:0}).observe(postHead);
+      }
       new IntersectionObserver(function(es){
-        mbar.classList.toggle('is-visible',!es[0].isIntersecting);
+        endVisible=es[0].isIntersecting;
+        syncBlogBar();
       },{threshold:0}).observe(endCard);
+      syncBlogBar();
     }
   }
 })();
