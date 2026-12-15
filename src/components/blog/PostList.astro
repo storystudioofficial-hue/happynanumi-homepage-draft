@@ -9,19 +9,26 @@ const { posts, showCategory = true, showDate = true } = Astro.props;
 <ul class="post-list">
   {posts.map((p) => (
     <li>
-      <a href={`/blog/${p.id}/`}>
-        <b>
-          {p.data.title}
-          {p.data.draft && <span class="draft-tag">초안</span>}
-          {!p.data.draft && isScheduled(p) && <span class="draft-tag">예약</span>}
-        </b>
-        <p>{p.data.description}</p>
-        {(showCategory || showDate) && (
-          <span class="post-meta-line">
-            {showCategory && <span>{categoryOf(p.data.category)?.label}</span>}
-            {showDate && <time datetime={isoDate(p.data.pubDate)}>{fmtDate(p.data.pubDate)}</time>}
+      <a href={`/blog/${p.id}/`} class:list={[{ 'has-thumb': Boolean(p.data.ogImage) }]}>
+        {p.data.ogImage && (
+          <span class="post-thumb">
+            <img src={p.data.ogImage} alt="" width="1200" height="630" loading="lazy" decoding="async" />
           </span>
         )}
+        <div class="post-body">
+          <b>
+            {p.data.title}
+            {p.data.draft && <span class="draft-tag">초안</span>}
+            {!p.data.draft && isScheduled(p) && <span class="draft-tag">예약</span>}
+          </b>
+          <p>{p.data.description}</p>
+          {(showCategory || showDate) && (
+            <span class="post-meta-line">
+              {showCategory && <span>{categoryOf(p.data.category)?.label}</span>}
+              {showDate && <time datetime={isoDate(p.data.pubDate)}>{fmtDate(p.data.pubDate)}</time>}
+            </span>
+          )}
+        </div>
       </a>
     </li>
   ))}
