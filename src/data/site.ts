@@ -1,5 +1,5 @@
 // 사이트 전체에서 같이 쓰는 기관 정보. 바꿀 때는 이 파일 한 곳만 고친다.
-const SMS_BODY = encodeURIComponent('방문요양 상담 문의드립니다.\n성함: \n연락 가능한 시간: ');
+const SMS_BODY = encodeURIComponent('방문요양 상담 문의드립니다.\n성함: \n통화 편한 시간: \n가장 걱정되는 점: ');
 
 export const SITE = {
   url: 'https://happy-nanumi.com',

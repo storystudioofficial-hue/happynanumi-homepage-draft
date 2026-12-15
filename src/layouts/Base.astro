@@ -103,13 +103,18 @@ gtag('config', 'G-7BQ47DNRGE');
     document.querySelectorAll('main section[id]').forEach(function(t){io.observe(t)});
 
     var heroCta=document.querySelector('.hero .cta-row'),mbar=document.querySelector('.mbar');
+    // 홈: 첫 화면 버튼을 지난 뒤에만 하단 바를 보이고, 본문의 전화·문자 버튼 줄이 화면에 있을 때는 숨긴다(12-15).
     if(heroCta&&mbar){
       mbar.classList.add('mbar-ready');
+      var rows=[].slice.call(document.querySelectorAll('main .cta-row')),seen=new Set(),passed=false;
       var mio=new IntersectionObserver(function(es){
-        var show=!es[0].isIntersecting&&es[0].boundingClientRect.top<0;
-        mbar.classList.toggle('is-visible',show);
+        es.forEach(function(e){
+          if(e.isIntersecting){seen.add(e.target)}else{seen.delete(e.target)}
+          if(e.target===heroCta)passed=!e.isIntersecting&&e.boundingClientRect.top<0;
+        });
+        mbar.classList.toggle('is-visible',passed&&seen.size===0);
       },{threshold:0});
-      mio.observe(heroCta);
+      rows.forEach(function(r){mio.observe(r)});
     }
     // 블로그 글: 글 끝 상담 카드가 보이는 동안에는 하단 바를 숨긴다(같은 전화·문자 버튼이 겹치지 않게).
     var endCard=document.querySelector('.end-card');
@@ -120,15 +125,6 @@ gtag('config', 'G-7BQ47DNRGE');
       },{threshold:0}).observe(endCard);
     }
   }
-  document.querySelectorAll('.checklist .chk-btn').forEach(function(btn){
-    btn.addEventListener('click',function(){
-      var next=btn.getAttribute('aria-pressed')!=='true';
-      btn.setAttribute('aria-pressed',String(next));
-      var done=document.querySelectorAll('.checklist .chk-btn[aria-pressed="true"]').length;
-      var status=document.querySelector('.checklist .chk-count');
-      if(status)status.textContent=done?done+'개 확인했습니다':'확인한 항목을 눌러 표시해 보세요';
-    });
-  });
 })();
 </script>
 <script is:inline>

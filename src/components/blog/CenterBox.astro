@@ -7,13 +7,14 @@ import { SITE } from '../../data/site';
 <aside class="end-card" aria-label="상담 안내">
   <p class="end-big">지금 상황에서 무엇부터 할지 함께 짚어 드립니다.</p>
   <a class="btn btn-primary end-call" href={SITE.telHref}><svg class="ico"><use href="#i-phone"/></svg>전화 상담 {SITE.tel}</a>
-  <p class="end-sms"><a href={SITE.smsHref}>문자 남기기</a><span>문자에는 성함과 연락 가능한 시간만 남겨 주세요. 어르신 상황은 통화로 여쭙겠습니다.</span></p>
+  <p class="end-sms"><a href={SITE.smsHref}>문자 남기기</a><span>성함과 통화 편한 시간, 가장 걱정되는 점 한 줄을 문자로 남겨 주시면 그 시간에 맞춰 연락드리고, 필요한 이야기부터 바로 나눌 수 있습니다.</span></p>
   <div class="end-org">
     <img src="/hn-mark.webp" alt="" width="40" height="40">
     <div>
       <p class="end-name">{SITE.name}</p>
       <p class="end-kind">광주 광산구 · {SITE.kind}</p>
       <p class="end-kind">2026년 6월 개원 · 센터장 노인복지 바우처 사업 10년</p>
+      <p class="end-kind end-addr">{SITE.address} ({SITE.addressOld})</p>
       <p class="end-links"><a href="/#letter">센터장 인사 읽기</a><a href="/#first">첫 상담 안내</a></p>
     </div>
   </div>
