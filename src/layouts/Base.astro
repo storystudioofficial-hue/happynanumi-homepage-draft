@@ -79,16 +79,16 @@ gtag('config', 'G-7BQ47DNRGE');
 <Footer />
 <script is:inline>
 (function(){
-  var root=document.documentElement,btns=document.querySelectorAll('.size button');
+  var root=document.documentElement,sizeBtn=document.querySelector('.size-toggle');
   function setSize(v,save){
     if(v==='large'){root.dataset.size='large'}else{delete root.dataset.size}
-    btns.forEach(function(b){b.setAttribute('aria-pressed',String(b.dataset.size===v))});
+    if(sizeBtn)sizeBtn.setAttribute('aria-pressed',String(v==='large'));
     if(save){try{localStorage.setItem('hn-size',v)}catch(e){}}
   }
   var saved=null;
   try{saved=localStorage.getItem('hn-size')}catch(e){}
   if(saved==='large')setSize('large',false);
-  btns.forEach(function(b){b.addEventListener('click',function(){setSize(b.dataset.size,true)})});
+  if(sizeBtn)sizeBtn.addEventListener('click',function(){setSize(root.dataset.size==='large'?'base':'large',true)});
   var links=[].slice.call(document.querySelectorAll('nav a'));
   if('IntersectionObserver' in window){
     var io=new IntersectionObserver(function(es){

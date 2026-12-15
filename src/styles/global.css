@@ -38,18 +38,18 @@ button{font-family:inherit}
 
 /* ── 머리말 (애플식 반투명 고정 바 + 861~1120px 내비 유지) ── */
 header{position:sticky;top:0;z-index:45;background:rgba(250,248,243,.9);backdrop-filter:saturate(140%) blur(12px);-webkit-backdrop-filter:saturate(140%) blur(12px);border-bottom:1px solid var(--line)}
-header .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;height:74px}
+header .wrap{display:flex;align-items:center;justify-content:space-between;gap:32px;height:74px}
 .brand{display:inline-flex;align-items:center;gap:10px;min-height:44px;font-weight:800;font-size:1.0625rem;letter-spacing:-.02em;color:var(--heading);text-decoration:none;white-space:nowrap}
 .brand img{width:40px;height:40px;object-fit:contain;flex:none}
-nav{display:flex;align-items:center;gap:20px;font-size:.9375rem;color:var(--muted)}
+nav{display:flex;align-items:center;gap:32px;margin-left:auto;font-size:.9375rem;color:var(--muted)}
 nav a{display:inline-flex;align-items:center;min-height:44px;text-decoration:none;white-space:nowrap;padding:4px 2px;border-bottom:2px solid transparent;transition:color .15s,border-color .15s}
 nav a:hover{color:var(--green)}
 nav a[aria-current="true"],nav a[aria-current="page"]{color:var(--heading);font-weight:700;border-bottom-color:var(--green)}
-.head-tools{display:flex;align-items:center;gap:10px;flex:none}
-.size{display:flex;align-items:center;gap:5px;font-size:.8125rem;color:var(--muted);white-space:nowrap}
-.size button{font-size:.875rem;font-weight:600;color:var(--muted);background:var(--card);border:1px solid var(--line-strong);border-radius:8px;padding:0 11px;min-height:44px;min-width:44px;cursor:pointer;transition:background .15s,border-color .15s,color .15s}
-.size button:hover{border-color:var(--green);color:var(--heading)}
-.size button[aria-pressed="true"]{background:var(--green-soft);color:var(--heading);border-color:var(--green);font-weight:700}
+.head-tools{display:flex;align-items:center;gap:12px;flex:none;margin-left:8px}
+.size-toggle{font-family:inherit;font-size:.875rem;font-weight:600;color:var(--muted);background:transparent;border:1px solid var(--line-strong);border-radius:999px;padding:0 14px;min-height:40px;white-space:nowrap;cursor:pointer;transition:background .15s,border-color .15s,color .15s}
+.size-toggle:hover{border-color:var(--green);color:var(--heading)}
+.size-toggle[aria-pressed="true"]{background:var(--green-soft);color:var(--heading);border-color:var(--green);font-weight:700}
+.m-blog{display:none}
 .head-tel{font-size:.96875rem;font-variant-numeric:tabular-nums;letter-spacing:-.01em;white-space:nowrap}
 
 /* ── 버튼 (토스식 명확한 위계 · 터치 44px+) ── */
@@ -262,12 +262,11 @@ footer .foot-link{display:inline-flex;align-items:center;min-height:44px;color:#
 /* ── 태블릿 구간 (861px ~ 1160px): 내비게이션 유지, 여백만 정밀 압축 ── */
 @media (max-width:1160px){
   .wrap{padding:0 22px}
-  header .wrap{gap:10px}
+  header .wrap{gap:20px}
   .brand{font-size:.96875rem;gap:7px}
   .brand img{width:34px;height:34px}
-  nav{gap:12px;font-size:.84375rem}
-  .size > span{display:none}
-  .size button{padding:0 9px;font-size:.8125rem}
+  nav{gap:20px;font-size:.90625rem}
+  .size-toggle{padding:0 12px;font-size:.8125rem}
   .head-tel{padding:0 12px;font-size:.875rem}
   .hero-grid{gap:36px}
 }
@@ -279,6 +278,9 @@ footer .foot-link{display:inline-flex;align-items:center;min-height:44px;color:#
   header .wrap{height:64px}
   nav{display:none}
   .head-tel{display:none}
+  .m-blog{display:inline-flex;align-items:center;min-height:44px;padding:0 4px;font-size:.9375rem;font-weight:600;color:var(--muted);text-decoration:none}
+  .m-blog[aria-current="page"]{color:var(--heading);font-weight:700}
+  .head-tools{gap:8px}
   .brand{font-size:1rem}
   .brand img{width:34px;height:34px}
 
@@ -326,6 +328,13 @@ footer .foot-link{display:inline-flex;align-items:center;min-height:44px;color:#
   .mbar a{flex:1;font-size:.96875rem;min-height:48px;padding:8px 6px}
 }
 
+/* 작은 휴대폰(374px 이하): 머리말이 넘치지 않게 로고 글자·버튼을 줄인다 */
+@media (max-width:374px){
+  .brand{font-size:.9375rem;gap:6px}
+  .brand img{width:30px;height:30px}
+  .head-tools{gap:4px}
+  .size-toggle .t-long{display:none}
+}
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   .btn,.reads a,.mbar{transition:none}

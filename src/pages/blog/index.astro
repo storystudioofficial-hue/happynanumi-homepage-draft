@@ -7,8 +7,8 @@ import PostList from '../../components/blog/PostList.astro';
 import CategoryNav from '../../components/blog/CategoryNav.astro';
 
 const posts = await getPosts();
-const title = `블로그 | ${SITE.name}`;
-// [임시 문구] IRON 확인 전
+const title = `방문요양·장기요양 안내 블로그 | ${SITE.name}`;
+// 12-15 IRON 결정: 제목 '보호자를 위한 방문요양·장기요양 안내', 검색 제목 '방문요양·장기요양 안내 블로그'. 소개 문구는 그대로.
 const description = `광주 광산구 ${SITE.name}가 방문요양과 장기요양 제도를 보호자 입장에서 정리한 글입니다.`;
 const jsonLd = [
   {
@@ -29,8 +29,7 @@ const jsonLd = [
   <div class="blog-wrap">
     <nav class="crumbs" aria-label="현재 위치"><a href="/">홈</a><span>›</span>블로그</nav>
     <header class="blog-head">
-      <p class="kicker">{SITE.kind}</p>
-      <h1>블로그</h1>
+      <h1>보호자를 위한 방문요양·장기요양 안내</h1>
       <p class="lead">{description}</p>
     </header>
     <CategoryNav posts={posts} />
