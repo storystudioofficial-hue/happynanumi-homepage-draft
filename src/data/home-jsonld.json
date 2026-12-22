@@ -16,7 +16,7 @@
     "@id": "https://happy-nanumi.com/#business",
     "name": "행복나누미복지센터",
     "alternateName": "행복나누미케어센터",
-    "description": "전남광주통합특별시 광주 광산구 신창동 방문요양 · 재가복지센터 · 바우처 제공기관 행복나누미복지센터",
+    "description": "전남광주 전역 방문요양 · 재가복지센터 · 바우처 제공기관 행복나누미복지센터 (광산구 신창동 소재)",
     "url": "https://happy-nanumi.com/",
     "telephone": "+82-62-419-1754",
     "image": "https://happy-nanumi.com/og-image.jpg",
@@ -46,19 +46,27 @@
       },
       {
         "@type": "AdministrativeArea",
+        "name": "전라남도"
+      },
+      {
+        "@type": "AdministrativeArea",
         "name": "광주 광산구"
       },
       {
         "@type": "AdministrativeArea",
-        "name": "광주 광산구 신창동"
+        "name": "광주 서구"
       },
       {
         "@type": "AdministrativeArea",
-        "name": "광주 광산구 수완동"
+        "name": "광주 북구"
       },
       {
         "@type": "AdministrativeArea",
-        "name": "광주 광산구 운남동"
+        "name": "광주 남구"
+      },
+      {
+        "@type": "AdministrativeArea",
+        "name": "광주 동구"
       }
     ],
     "openingHoursSpecification": [
@@ -105,7 +113,11 @@
             },
             {
               "@type": "AdministrativeArea",
-              "name": "광주 광산구"
+              "name": "광주광역시"
+            },
+            {
+              "@type": "AdministrativeArea",
+              "name": "전라남도"
             }
           ]
         }
@@ -116,10 +128,20 @@
           "@type": "Service",
           "name": "장기요양등급 신청 절차 상담",
           "serviceType": "장기요양등급 미보유 보호자 상담 및 신청 순서 안내",
-          "areaServed": {
-            "@type": "AdministrativeArea",
-            "name": "광주 광산구"
-          }
+          "areaServed": [
+            {
+              "@type": "AdministrativeArea",
+              "name": "전남광주통합특별시"
+            },
+            {
+              "@type": "AdministrativeArea",
+              "name": "광주광역시"
+            },
+            {
+              "@type": "AdministrativeArea",
+              "name": "전라남도"
+            }
+          ]
         }
       },
       {
@@ -128,10 +150,20 @@
           "@type": "Service",
           "name": "노인복지 바우처",
           "serviceType": "바우처 제공기관 서비스",
-          "areaServed": {
-            "@type": "AdministrativeArea",
-            "name": "광주 광산구"
-          }
+          "areaServed": [
+            {
+              "@type": "AdministrativeArea",
+              "name": "전남광주통합특별시"
+            },
+            {
+              "@type": "AdministrativeArea",
+              "name": "광주광역시"
+            },
+            {
+              "@type": "AdministrativeArea",
+              "name": "전라남도"
+            }
+          ]
         }
       }
     ]
@@ -221,7 +253,7 @@
         "name": "어느 지역까지 이용할 수 있나요?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "신창동·수완·운남동 등 전남광주 광산구를 중심으로 방문하며, 어르신 댁 위치에 따른 요양보호사 배정과 방문 일정은 상담 때 확인해 안내해 드립니다. 노인장기요양보험은 전국 단위 제도라 일반 수급자는 어르신 주소지, 보호자 거주지, 센터 위치가 달라도 이용하실 수 있습니다(의료급여수급권자는 주소지 관할 시·군·구청을 통한 이용 신청·의뢰 절차가 필요합니다)."
+          "text": "전남광주 전역에서 이용하실 수 있으며, 어르신 댁 위치에 따른 요양보호사 배정과 방문 일정은 상담 때 확인해 안내해 드립니다. 노인장기요양보험은 전국 단위 제도라 일반 수급자는 어르신 주소지, 보호자 거주지, 센터 위치가 달라도 이용하실 수 있습니다(의료급여수급권자는 주소지 관할 시·군·구청을 통한 이용 신청·의뢰 절차가 필요합니다)."
         }
       }
     ]

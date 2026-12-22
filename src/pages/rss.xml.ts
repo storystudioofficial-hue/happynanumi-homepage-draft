@@ -45,7 +45,7 @@ export const GET: APIRoute = async () => {
   <channel>
     <title>${esc(SITE.name)} 블로그</title>
     <link>${abs('/blog/')}</link>
-    <description>${esc(`${SITE.name}(광주 광산구 ${SITE.kind})가 장기요양 신청·비용·이용 방법을 법령과 공단 기준으로 정리한 글`)}</description>
+    <description>${esc(`${SITE.name}(전남광주 ${SITE.kind})가 장기요양 신청·비용·이용 방법을 법령과 공단 기준으로 정리한 글`)}</description>
     <language>ko</language>
     <atom:link href="${abs('/rss.xml')}" rel="self" type="application/rss+xml" />
 ${posts.length ? `    <lastBuildDate>${posts[0].data.pubDate.toUTCString()}</lastBuildDate>\n` : ''}${items.join('\n')}
