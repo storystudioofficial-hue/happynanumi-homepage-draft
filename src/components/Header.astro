@@ -8,21 +8,39 @@ const { home = false, current } = Astro.props;
 const at = (id: string) => (home ? `#${id}` : `/#${id}`);
 // 공개된 글이 하나라도 있을 때만 '블로그' 메뉴를 보인다. 그 전까지 홈 화면은 v20과 같다.
 const showBlog = (await getPosts()).length > 0;
+const menu = [
+  { label: '이용 범위', href: at('scope') },
+  { label: '비용', href: at('cost') },
+  { label: '첫 상담', href: at('first') },
+  { label: '자주 묻는 질문', href: at('faq') },
+  ...(showBlog ? [{ label: '블로그', href: '/blog/', page: current === 'blog' }] : []),
+];
 ---
 <header>
   <div class="wrap">
     <a class="brand" href="/"><img src="/hn-mark.webp" width="110" height="110" alt="">{SITE.name}</a>
     <nav aria-label="안내서 차례">
-      <a href={at('scope')}>이용 범위</a>
-      <a href={at('cost')}>비용</a>
-      <a href={at('first')}>첫 상담</a>
-      <a href={at('faq')}>자주 묻는 질문</a>
-      {showBlog && <a href="/blog/" aria-current={current === 'blog' ? 'page' : undefined}>블로그</a>}
+      {menu.map((m) => <a href={m.href} aria-current={m.page ? 'page' : undefined}>{m.label}</a>)}
     </nav>
     <div class="head-tools">
-      {showBlog && <a class="m-blog" href="/blog/" aria-current={current === 'blog' ? 'page' : undefined}>블로그</a>}
       <button type="button" class="size-toggle" aria-pressed="false"><span class="t-long">글자 </span>크게</button>
       <a class="btn btn-primary btn-sm head-tel" href={SITE.telHref}><svg class="ico" aria-hidden="true"><use href="#i-phone"/></svg>{SITE.tel}</a>
+      {/* 860px 이하: PC와 같은 메뉴를 '메뉴' 버튼으로 연다(12-23). details라 스크립트가 없어도 열린다. */}
+      <details class="m-menu">
+        <summary><span class="m-open">메뉴</span><span class="m-close">닫기</span></summary>
+        <nav aria-label="안내서 차례">
+          {menu.map((m) => <a href={m.href} aria-current={m.page ? 'page' : undefined}>{m.label}</a>)}
+        </nav>
+      </details>
     </div>
   </div>
 </header>
+<script is:inline>
+(function(){
+  var m=document.querySelector('.m-menu');
+  if(!m)return;
+  // 항목을 누르거나, 바깥을 누르거나, Esc를 누르면 닫는다.
+  document.addEventListener('click',function(e){if(m.open&&(!m.contains(e.target)||e.target.closest('.m-menu a')))m.open=false});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&m.open){m.open=false;m.querySelector('summary').focus()}});
+})();
+</script>
