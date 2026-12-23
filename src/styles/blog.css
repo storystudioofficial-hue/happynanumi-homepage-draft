@@ -186,8 +186,8 @@ nav.more a{white-space:normal}
 .blog-head .lead{max-width:620px}
 .post-list{border-top:1px solid var(--line-strong)}
 .post-list a{padding:28px 0}
-.post-list a.has-thumb{display:grid;grid-template-columns:224px minmax(0,1fr);gap:24px;align-items:center}
-.post-thumb{display:block;aspect-ratio:1200 / 630;width:100%;overflow:hidden;border-radius:12px;border:1px solid var(--line);background:var(--card)}
+.post-list a.has-thumb{display:grid;grid-template-columns:260px minmax(0,1fr);gap:24px;align-items:center}
+.post-thumb{display:block;aspect-ratio:1200 / 630;width:100%;overflow:hidden;border-radius:12px;border:1px solid rgba(27,59,46,.12);background:var(--card)}
 .post-thumb img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .22s ease}
 .post-list a:hover .post-thumb img{transform:scale(1.02)}
 .post-body{min-width:0}
@@ -196,7 +196,7 @@ nav.more a{white-space:normal}
 .post-meta-line{display:flex;flex-wrap:wrap;gap:0 8px;font-size:.875rem;color:var(--muted-2)}
 .post-meta-line > * + *::before{content:"·";margin-right:8px;color:var(--muted-2)}
 .post-list time{font-size:inherit;color:inherit}
-.more .post-list a.has-thumb{grid-template-columns:180px minmax(0,1fr);gap:20px}
+.more .post-list a.has-thumb{grid-template-columns:200px minmax(0,1fr);gap:20px}
 @media (max-width:860px){
   .blog-head{padding:28px 0 28px}
   .blog-head h1{font-size:1.75rem}
