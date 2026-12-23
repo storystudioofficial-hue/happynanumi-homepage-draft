@@ -7,6 +7,7 @@ import { categoryOf } from '../../data/categories';
 import { SITE, abs } from '../../data/site';
 import PostList from '../../components/blog/PostList.astro';
 import Toc from '../../components/blog/Toc.astro';
+import TableScroll from '../../components/blog/TableScroll.astro';
 import CenterBox from '../../components/blog/CenterBox.astro';
 
 export async function getStaticPaths() {
@@ -117,7 +118,7 @@ if (!props.redirectTo) {
 
       {view.post.data.toc && <Toc headings={view.headings} />}
 
-      <div class="prose"><view.Content /></div>
+      <div class="prose"><TableScroll><view.Content /></TableScroll></div>
 
       {view.post.data.sources.length > 0 && (
         <section class="sources" aria-labelledby="src-title">

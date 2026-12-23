@@ -1,0 +1,36 @@
+---
+// 본문 표를 옆으로 넘기는 영역에 담는다(12-23). 표가 화면보다 넓을 때만 안내와 키보드 이동이 켜진다.
+// 원고(md)와 table 태그·제목 행은 그대로 두고 바깥만 감싼다. RSS 본문에는 적용되지 않는다.
+const html = (await Astro.slots.render('default')).replace(/<table\b[\s\S]*?<\/table>/g, (table) => {
+  const head = table.match(/<tr\b[\s\S]*?<\/tr>/)?.[0] ?? '';
+  const cols = (head.match(/<t[hd]\b/g) ?? []).length;
+  return `<div class="table-wrap${cols > 3 ? ' is-wide' : ''}" style="--cols:${cols}"><div class="table-scroll">${table}</div></div>`;
+});
+---
+<Fragment set:html={html} />
+<script is:inline>
+(function(){
+  var wraps=[].slice.call(document.querySelectorAll('.table-wrap'));
+  function check(w){
+    var s=w.firstElementChild,over=function(){return s.scrollWidth>s.clientWidth+1};
+    w.classList.remove('is-tight');
+    // 3칸 이하가 살짝 넘칠 때는 칸 여백부터 줄여 본다.
+    if(!w.classList.contains('is-wide')&&over())w.classList.add('is-tight');
+    var on=over();
+    w.classList.toggle('is-over',on);
+    if(on){
+      var h=[].slice.call(s.querySelectorAll('th'),0,2).map(function(t){return t.textContent.trim()}).filter(Boolean).join(', ');
+      s.tabIndex=0;s.setAttribute('role','region');s.setAttribute('aria-label','옆으로 넘겨 보는 표: '+h+' 등');
+    }else{s.removeAttribute('tabindex');s.removeAttribute('role');s.removeAttribute('aria-label')}
+    end(w);
+  }
+  function end(w){var s=w.firstElementChild;w.classList.toggle('is-end',s.scrollLeft+s.clientWidth>=s.scrollWidth-2)}
+  function all(){wraps.forEach(check)}
+  wraps.forEach(function(w){w.firstElementChild.addEventListener('scroll',function(){end(w)},{passive:true})});
+  all();
+  addEventListener('resize',all);
+  if(document.fonts&&document.fonts.ready)document.fonts.ready.then(all);
+  // '글자 크게'를 켜고 끌 때도 다시 잰다.
+  new MutationObserver(all).observe(document.documentElement,{attributes:true,attributeFilter:['data-size']});
+})();
+</script>
